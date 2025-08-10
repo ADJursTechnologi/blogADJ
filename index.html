@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Corporativo | ADJurs Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2a4365;
+            --accent: #ecc94b;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --header-height: 90px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+            padding-top: var(--header-height);
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Premium */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            padding: 0 3rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.03);
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            position: relative;
+            padding: 0 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px 4px 0 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 80%;
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link:hover i {
+            transform: translateY(-2px);
+        }
+        
+        /* Menú móvil */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero */
+        
+        .blog-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .blog-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Company Tabs */
+        .company-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .company-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .company-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        /* Blog Content */
+        .blog-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* Article */
+        .article {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            transition: transform 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .article:hover {
+            transform: translateY(-5px);
+        }
+        
+        .article-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .article:hover .article-image img {
+            transform: scale(1.03);
+        }
+        
+        .article-content {
+            padding: 2rem;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .article-company {
+            background: rgba(26, 54, 93, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .article-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .article-excerpt {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .article-full {
+            display: none;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .article-full p {
+            margin-bottom: 1rem;
+        }
+        
+        .article-full h3 {
+            margin: 1.5rem 0 1rem;
+            color: var(--primary);
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .read-more i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            color: var(--white);
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 2rem;
+                transform: translateX(-100%);
+                transition: transform 0.5s ease;
+                z-index: 999;
+            }
+            
+            .nav.open {
+                transform: translateX(0);
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .nav-link {
+                height: auto;
+                padding: 1.5rem 0;
+                font-size: 1.2rem;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+            
+            .nav-link::before {
+                display: none;
+            }
+            
+            .blog-hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+            
+            .blog-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .company-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .company-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .article-image {
+                height: 200px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Premium con Logo y Nombre -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="index.html" class="logo-container">
+                <img src="https://i.ibb.co/Wv53tBd6/ADJgroup4.jpg" alt="ADJurs Group Logo" class="logo-img">
+                <div class="logo-text">ADJurs <span>Group</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                </a>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="blog-hero">
+        <h1>Conocimiento y Actualidad de ADJurs Group</h1>
+        <p>Noticias, actualizaciones y artículos técnicos de nuestras empresas</p>
+    </section>
+
+    <!-- Company Tabs -->
+    <div class="company-tabs">
+        <div class="company-tab active" onclick="filterPosts('all')">Todos</div>
+        <div class="company-tab" onclick="filterPosts('group')">ADJurs Group</div>
+        <div class="company-tab" onclick="filterPosts('technology')">ADJurs Technologi</div>
+        <div class="company-tab" onclick="filterPosts('empire')">ADJurs Empire</div>
+        <div class="company-tab" onclick="filterPosts('media')">Media ADJ</div>
+    </div>
+
+    <!-- Blog Content -->
+    <main class="blog-container">
+        <!-- Article 1 -->
+        <article class="article" data-company="technology">
+            <div class="article-image">
+                <img src="https://i.ibb.co/cXJjcgNg/ADJurs-Tech.png" alt="Nuevas oficinas">
+            </div>
+            <div class="article-content">
+                <div class="article-meta">
+                    <span class="article-company">ADJurs Technologi</span>
+                    <span>Publicado: 10 Agosto 2025</span>
+                </div>
+                <h2 class="article-title">ADJurs Technologi una nueva plataforma de desarrollo y servicio informático</h2>
+                <p class="article-excerpt">Nuestro equipo de tecnología ha desarrollado una gama de idead para el lanzamiento de videojuegos educativos y un sistema especializado para el servicio de informática.</p>
+                
+                <div class="article-full">
+                    <h3>Revolucionando la educación y el servicio</h3>
+                    <p>La nueva plataforma ADJurs Technologi representa un avance significativo en herramientas para la educación y el servicio a la comunidad, integrando recursos para el crecimiento intelectual en computación como la mecanografía y muchos más temas de interes educativo integrados con la Gamificación.</p>
+                    
+                    <h3>Características principales</h3>
+                    <p>Entre las funcionalidades más destacadas se encuentran:</p>
+                    <ul>
+                        <li>Inteligencia Artificial predictiva para calculos de porcentajes en medición de progresos</li>
+                        <li>Niveles encargados de aumentar la dificultal conforme a los progresos</li>
+                        <li>Personajes y distintos premios que incentiven la jugabilidad y ayudan al proceso en Gamificación</li>
+                        <li>Sistema automático de resultados y ayuda al progreso en el juego</li>
+                        <li>Análisis de resultados para seguir aprendiendo</li>
+                    </ul>
+                    
+                    <h3>Beneficios para la educación</h3>
+                    <p>Las unidades educativas que han implementado nuestros proyecto como "AeroType" han reflejado un granprogreso en más del 98% de los estudiantes de la edad especifificada para uso de nuestro producto.</p>
+                    
+                    <h3>Disponibilidad</h3>
+                    <p>La plataforma estará disponible a partir del 10 de agosto de 2025. Para más información sobre nuestros productos, contactese directamente a ADJurs Technologi.</p>
+                </div>
+                
+                <div class="read-more" onclick="toggleArticle(this)">Leer artículo completo <i class="fas fa-arrow-down"></i></div>
+            </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="article" data-company="empire">
+            <div class="article-image">
+                <img src="https://i.ibb.co/PGjtCHW5/ADJurs-Empire.png" alt="Equipo legal">
+            </div>
+            <div class="article-content">
+                <div class="article-meta">
+                    <span class="article-company">ADJurs Empire</span>
+                    <span>Publicado: 10 Agosto 2025</span>
+                </div>
+                <h2 class="article-title">ADJurs Empire diseña nuevas pprendas de diseño exclusivo para mejorar la marca</h2>
+                <p class="article-excerpt">Nuestra empresa representa la unión entre el lujo contemporáneo y la artesanía tradicional..</p>
+                
+                <div class="article-full">
+                    <h3>Más que una marca de moda</h3>
+                    <p>ADJurs Empire es un movimiento que celebra la individualidad y la expresión personal a través del diseño consciente y la calidad impecable al vestir.</p>
+                    
+                    <h3>Colecciones</h3>
+                    <p>Nuestras colecciones son:</p>
+                    <ul>
+                        <li><strong>Línea de oro:</strong> Prendas pensadas para uso al exterior, lucir bien en cualquier lugar</li>
+                        <li><strong>Línea de plata:</strong> Colección enfocada en los complementos para decorar tu vestir! pulseras, cadenas y más te harán brillar</li>
+                        <li><strong>Línea diamante:</strong> Nuestra colección de más alta gama, presenta ropa a la moda y con el toque perfecto para vestir a lo ADJ </li>
+                        <li><strong>Línea esencia:</strong> Con esencia estarás listo para vestir en tus vacaciones</li>
+                    </ul>
+                    
+                    <h3>Visítanos o contáctanos</h3>
+                    <p>Con el lanzamiento de nuestra página ADJurs Empire podrás echar un vistazo a nuestro catálogo, y contactarnos en caso de buscar un producto.</p>
+                </div>
+                
+                <div class="read-more" onclick="toggleArticle(this)">Leer artículo completo <i class="fas fa-arrow-down"></i></div>
+            </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="article" data-company="media">
+            <div class="article-image">
+                <img src="https://i.ibb.co/gZGQWHYt/ADJurs-Media.png" alt="Marketing digital">
+            </div>
+            <div class="article-content">
+                <div class="article-meta">
+                    <span class="article-company">Media ADJ</span>
+                    <span>Publicado: 10 Agosto 2025</span>
+                </div>
+                <h2 class="article-title">Media ADJ se inaugura con un grandioso sistema que veneficia los usuarios de ADJ</h2>
+                <p class="article-excerpt">Nuestra agencia es especialista en marketing digital que combina creatividad con análisis de datos para generar resultados excepcionales para tu marca.
+
+.</p>
+                
+                <div class="article-full">
+                    <h3>Servicios</h3>
+                    <p>En Media ADJ los servicios que se ofrecen son variados y especializados para sumár a tu negocio en todo el tema referente a redes.</p>
+                    
+                    <h3>Procesos</h3>
+                    <p>Media ADJ destaca por sus procesos:</p>
+                    <ul>
+                        <li>Descubrimiento y Análisis</li>
+                        <li>Desarrollo de Estrategia</li>
+                        <li>Implementación</li>
+                        <li>Monitoreo y Optimización</li>
+                    </ul>
+                </div>
+                
+                <div class="read-more" onclick="toggleArticle(this)">Leer artículo completo <i class="fas fa-arrow-down"></i></div>
+            </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="article" data-company="group">
+            <div class="article-image">
+                <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="Equipo ADJurs Group">
+            </div>
+            <div class="article-content">
+                <div class="article-meta">
+                    <span class="article-company">ADJurs Group</span>
+                    <span>Publicado: 10 Agosto 2025</span>
+                </div>
+                <h2 class="article-title">ADJurs Group crea un grandioso ecosistema empresarial.</h2>
+                <p class="article-excerpt">La calidad y el impacto social se fusionan para ofrecer soluciones integrales y sostenibles en cada uno de nuestros sectores de acción.</p>
+                
+                <div class="article-full">
+                    <h3>Un paso estratégico</h3>
+                    <p>Nuestra misión es establecer un nuevo estándar en cada industria que tocamos, combinando creatividad con tecnología para desarrollar productos y servicios que no solo satisfacen necesidades actuales, sino que anticipan las demandas del futuro.</p>
+                    
+                    <h3>Nuestro equipo</h3>
+                    <p>El equipo de ADJurs se conforma por:</p>
+                    <ul>
+                        <li>Adriel Durán
+Presidente y Fundador</li>
+                        <li>Justin Echeverria
+Vicepresidente y Cofundador</li>
+                    </ul>
+                    
+                    <h3>Empresas</h3>
+                    <p>ADJurs abre sus puertas con tres empresas en desarrollo:</p>
+                    <ul>
+                        <li>ADJus Technologi</li>
+                        <li>ADJurs Empire</li>
+                        <li>Media ADJ</li>
+                    </ul>
+                    
+                    <h3>Solo ADJurs</h3>
+                    <p>Holding empresarial dedicado a la innovación en tecnología, moda y marketing digital. Creando soluciones que transforman industrias y mejoran vidas.</p>
+                </div>
+                
+                <div class="read-more" onclick="toggleArticle(this)">Leer artículo completo <i class="fas fa-arrow-down"></i></div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">ADJurs <span>Group</span></div>
+        <p class="footer-description">Tres empresas, una visión: innovación y excelencia en tecnología, negocios y medios.</p>
+        
+        <p class="copyright">&copy; <span id="current-year"></span> ADJurs Group. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('open') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            
+            // Bloquear scroll cuando el menú está abierto
+            document.body.style.overflow = mainNav.classList.contains('open') ? 'hidden' : '';
+        });
+        
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if(window.innerWidth <= 768) {
+                    mainNav.classList.remove('open');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+        
+        // Año actual
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Filtrado por empresa
+        function filterPosts(company) {
+            const tabs = document.querySelectorAll('.company-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const articles = document.querySelectorAll('.article');
+            articles.forEach(article => {
+                if(company === 'all' || article.dataset.company === company) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+        
+        // Mostrar/ocultar artículo completo
+        function toggleArticle(button) {
+            const articleContent = button.parentElement;
+            const fullContent = articleContent.querySelector('.article-full');
+            const excerpt = articleContent.querySelector('.article-excerpt');
+            const icon = button.querySelector('i');
+            
+            if(fullContent.style.display === 'block') {
+                fullContent.style.display = 'none';
+                if(excerpt) excerpt.style.display = 'block';
+                button.innerHTML = 'Leer artículo completo <i class="fas fa-arrow-down"></i>';
+                icon.className = 'fas fa-arrow-down';
+            } else {
+                fullContent.style.display = 'block';
+                if(excerpt) excerpt.style.display = 'none';
+                button.innerHTML = 'Ocultar artículo <i class="fas fa-arrow-up"></i>';
+                icon.className = 'fas fa-arrow-up';
+            }
+        }
+    </script>
+</body>
+</html>
